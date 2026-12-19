@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>車城國小｜對稱密碼特務 線對稱圖形PBL課程成果</title>
+<meta name="description" content="車城國小五年級數學 PBL：對稱密碼特務。先查核 AI，再自己摺一摺，破解四道線對稱密碼。">
+<style>
+:root{--teal:#74BCC0;--deep:#1F4E5F;--ink:#1e2a32;--muted:#5b6b73;--bg:#f5f8f9;--card:#fff;--line:#dbe5e8;
+--c1:#9CCB6B;--c2:#1F4E5F;--c3:#C9407A;--c4:#7B3FA0;--c5:#E8738F;--c6:#3E86C6;--g:#2E9E4F;--y:#E8A800;--r:#D93025}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC","微軟正黑體","PingFang TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+a{color:var(--deep)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+/* nav */
+header.top{position:sticky;top:0;z-index:30;background:var(--deep);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{font-weight:700;letter-spacing:.5px;color:#fff;text-decoration:none}
+nav.menu{display:flex;gap:18px}
+nav.menu a{color:#dff2f3;text-decoration:none;font-size:.95rem}
+nav.menu a:hover{color:#fff;text-decoration:underline}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer;padding:4px 8px}
+@media(max-width:760px){
+ .burger{display:block}
+ nav.menu{position:absolute;top:56px;left:0;right:0;background:var(--deep);flex-direction:column;gap:0;max-height:0;overflow:hidden;transition:max-height .25s}
+ nav.menu.open{max-height:400px}
+ nav.menu a{padding:12px 18px;border-top:1px solid rgba(255,255,255,.12)}
+}
+/* hero */
+.hero{background:linear-gradient(135deg,#0f2a35,#1F4E5F 55%,#2f7d86);color:#fff;padding:42px 0 34px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:28px 28px}.hero:after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:3px dashed rgba(255,255,255,.18)}
+.hero .wrap{position:relative}
+.hero h1{margin:0 0 6px;font-size:clamp(1.6rem,4vw,2.4rem)}
+.hero p.sub{margin:0;color:#d4eef0;font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.visual{border-radius:14px;background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.35);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;color:#cfe9eb;overflow:hidden}
+.visual img{width:100%;height:100%;object-fit:contain;display:block;background:#f4f6f7}
+.updated{font-size:.85rem;color:#b9dfe2;margin-top:10px}
+/* sections */
+section{padding:38px 0 8px}
+h2{font-size:1.45rem;margin:0 0 6px;color:var(--deep)}
+h2 small{font-size:.9rem;color:var(--muted);font-weight:400;margin-left:8px}
+.lead{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media(max-width:760px){.intro{grid-template-columns:1fr}}
+.tip{border-bottom:2px dotted var(--teal);cursor:help;position:relative}
+.tip .tt{visibility:hidden;opacity:0;position:absolute;left:50%;bottom:130%;transform:translateX(-50%);width:230px;background:#16323c;color:#fff;font-size:.85rem;line-height:1.5;padding:8px 10px;border-radius:8px;transition:opacity .15s;z-index:5}
+.tip:hover .tt,.tip:focus .tt{visibility:visible;opacity:1}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.flow span{background:#e8f4f5;border-radius:8px;padding:4px 10px;font-size:.9rem}
+.flow b{color:var(--teal)}
+/* carousel */
+.car{position:relative}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:4px 0 6px}
+@media(max-width:1000px){.track{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.track{grid-template-columns:1fr}}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.lesson .hd{color:#fff;padding:14px 16px 12px;position:relative}
+.lesson .no{position:absolute;top:10px;right:14px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700}
+.lesson .hd h3{margin:0;font-size:1.15rem;padding-right:48px}
+.lesson .hd p{margin:2px 0 0;font-size:.9rem;opacity:.92;padding-right:48px}
+.lesson .bd{padding:12px 16px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.8rem;border-radius:6px;padding:2px 8px;background:#eef2f4}
+.tag.ai{background:#fff;border:1px solid var(--line)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.g{background:var(--g)}.y{background:var(--y)}.r{background:var(--r)}.n{background:#b7c2c7}
+.photo{margin-top:auto;border:2px dashed var(--line);border-radius:10px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;background:#fafcfc;cursor:pointer;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.lesson ul{margin:0;padding-left:1.2em;font-size:.92rem}
+.btn{border:0;background:var(--deep);color:#fff;border-radius:8px;padding:8px 14px;font-size:.92rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--deep);border:1px solid var(--deep)}
+.stage{font-size:.78rem;background:#fff;color:var(--ink);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.car .nav{display:flex;justify-content:center;gap:10px;align-items:center}
+.car .nav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.1rem}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#c8d3d7;display:block}.dots i.on{background:var(--deep)}
+.post{white-space:pre-wrap;font-family:inherit;font-size:.92rem;background:#f6f9fa;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;line-height:1.7}
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr}}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:.92rem}
+.bar .lab{width:84px;flex:none}
+.bar .bg{flex:1;background:#eef3f4;border-radius:6px;height:22px;overflow:hidden}
+.bar .fg{height:100%;border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:#fff;font-size:.8rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+th{background:#e7f2f3}
+td:first-child,th:first-child{text-align:left}
+.big{font-size:2rem;font-weight:700;color:var(--deep);line-height:1.1}
+/* lights */
+.lights{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:760px){.lights{grid-template-columns:1fr}}
+.light{border:2px solid;border-radius:12px;padding:12px 14px;background:#fff}
+.light h4{margin:0 0 4px}
+.light.g{border-color:var(--g)}.light.y{border-color:var(--y)}.light.r{border-color:var(--r)}
+.light.g,.light.y,.light.r{background:#fff}
+/* accordion */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--deep);list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--teal)}
+details[open] summary:after{content:"－"}
+details .in{padding:0 16px 14px}
+.todo{color:#9a6b00;background:#fff6dc;border-radius:6px;padding:1px 6px;font-size:.85rem}
+.slot{border:2px dashed var(--line);border-radius:14px;padding:26px;text-align:center;color:var(--muted);background:#fff}
+footer{margin-top:40px;background:var(--deep);color:#cfe7ea;text-align:center;padding:20px 12px;font-size:.88rem}
+footer .ver{opacity:.75;font-size:.8rem;margin-top:4px}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,25,32,.6);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;max-height:88vh;overflow:auto;padding:20px;position:relative}
+.modal .x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:1.5rem;cursor:pointer}
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#16323c;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;z-index:60;font-size:.92rem;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#top">車城國小｜對稱密碼特務</a>
+ <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false">☰</button>
+ <nav class="menu" id="menu">
+  <a href="#intro">課程簡介</a><a href="#lessons">課程流程</a><a href="#stats">四學與AI</a><a href="#rules">AI燈號</a><a href="#files">學習單與分享文</a><a href="#media">成果影片</a>
+ </nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <h1>對稱密碼特務：線對稱圖形 PBL</h1>
+ <p class="sub">五年級數學（康軒五上第7單元）｜先查核 AI，再自己摺一摺，破解四道線對稱密碼</p>
+ <div class="meta"><span class="chip">五年級</span><span class="chip">2 節・80 分鐘</span><span class="chip">數位四學</span><span class="chip">學生用 AI 10 分鐘</span><span class="chip">全班 20 人</span></div>
+ <div class="visual" id="heroVisual"><div>課程主視覺製作中<br><small>（自主四學模式圖，完成後放這裡）</small></div></div>
+ <div class="updated">資料更新日期：20261219</div>
+</div></div>
+
+<main class="wrap">
+
+<section id="intro">
+ <h2>課程簡介</h2>
+ <div class="intro">
+  <div class="card">
+   <p style="margin-top:0">很多孩子以為「切成一樣的兩半」就是線對稱，找<span class="tip" tabindex="0">對稱點<span class="tt">把圖形沿對稱軸對摺後，會疊在一起的兩個點。兩點的連線和對稱軸垂直，而且兩點到對稱軸一樣遠。</span></span>時也只看左右位置。這門課用 PBL 情境「對稱密碼特務」串起四道關卡：先請因材網 AI 學伴 e度 生成生活中的對稱圖，再放進自製闖關系統畫<span class="tip" tabindex="0">對稱軸<span class="tt">把圖形對摺後，左右兩邊完全疊合的那條摺線。</span></span>，由系統自動對摺算重疊程度。</p>
+   <p>接著在方格紙、點陣圖上找對稱點、自己連線，最後把系統裡的錯題印成紙本，學生親手畫出另一半，再和他組互評訂正。</p>
+   <div class="flow"><span>e度 查核</span><b>→</b><span>生活對稱檢驗</span><b>→</b><span>對稱點偵探</span><b>→</b><span>方格與點陣</span><b>→</b><span>紙本作圖</span></div>
+  </div>
+  <div class="card">
+   <div class="big">51%</div>
+   <p style="margin:6px 0 0">學生請 e度 畫「對稱的春聯」，e度 把對稱理解成<b>對仗</b>，左右的字不一樣。放進闖關系統對摺，重疊程度只有 <b>51%</b>。</p>
+   <p style="color:var(--muted);font-size:.92rem;margin-bottom:0">AI 說的「對稱」，不一定是數學的線對稱。先查核，再相信。</p>
+  </div>
+ </div>
+</section>
+
+<section id="lessons">
+ <h2>課程流程<small>一次看完，點照片看詳細</small></h2>
+ <p class="lead">課前預習加上 2 節課（每節 40 分鐘），標出數位四學與學生使用 AI 的時間。</p>
+ <div class="car"><div class="track" id="track"></div></div>
+</section>
+
+<section id="stats">
+ <h2>四學與 AI 使用時間</h2>
+ <p class="lead">2 節共 80 分鐘，全班 20 人。AI 只用在第1節的 e度；闖關系統是自製程式判斷，不算生成式 AI；第2節刻意不用 AI，回到紙筆作圖。</p>
+ <div class="stats">
+  <div class="card">
+   <h3 style="margin:0 0 6px;font-size:1.05rem">數位四學分鐘數</h3>
+   <div class="bar"><span class="lab">教師導學</span><span class="bg"><span class="fg" style="width:42%;background:var(--c5)">15 分</span></span></div>
+   <div class="bar"><span class="lab">學生自學</span><span class="bg"><span class="fg" style="width:100%;background:var(--c1)">36 分</span></span></div>
+   <div class="bar"><span class="lab">組內共學</span><span class="bg"><span class="fg" style="width:28%;background:var(--c3)">10 分</span></span></div>
+   <div class="bar"><span class="lab">組間互學</span><span class="bg"><span class="fg" style="width:53%;background:var(--c4)">19 分</span></span></div>
+   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0">
+   <h3 style="margin:0 0 6px;font-size:1.05rem">學生使用 AI：10 分鐘（約 12.5%）</h3>
+   <div class="bar"><span class="lab">e度</span><span class="bg"><span class="fg" style="width:28%;background:var(--c2)">10 分</span></span></div>
+  </div>
+  <div class="card" style="overflow-x:auto">
+   <table>
+    <thead><tr><th>節</th><th>導學</th><th>自學</th><th>共學</th><th>互學</th><th>用AI</th></tr></thead>
+    <tbody>
+     <tr><td>1 e度查核＋第一、二關</td><td>5</td><td>18</td><td>10</td><td>7</td><td>10</td></tr>
+     <tr><td>2 第三、四關＋紙本作圖</td><td>10</td><td>18</td><td>同步</td><td>12</td><td>0</td></tr>
+     <tr><th>合計</th><th>15</th><th>36</th><th>10</th><th>19</th><th>10</th></tr>
+    </tbody>
+   </table>
+   <p style="font-size:.85rem;color:var(--muted);margin-bottom:0">第2節的組內共學與自學同時進行（同一關失敗 3 次，由組員示範），不另計時間。</p>
+  </div>
+ </div>
+</section>
+
+<section id="rules">
+ <h2>AI 使用紅黃綠燈規範</h2>
+ <div class="lights">
+  <div class="light g"><h4><span class="dot g"></span>綠燈｜鼓勵使用</h4>請 e度 解釋線對稱、生成生活中的對稱圖。</div>
+  <div class="light y"><h4><span class="dot y"></span>黃燈｜可用但須查核</h4>e度 和系統的判斷都要自己摺一摺、量一量。</div>
+  <div class="light r"><h4><span class="dot r"></span>紅燈｜禁止使用</h4>紙本作圖自己畫，不請 AI 代答。</div>
+ </div>
+</section>
+
+<section id="files">
+ <h2>學習單、教案與分享文</h2>
+ <details open><summary>紙本學習單（A4 兩頁）</summary><div class="in">
+  <p style="margin-top:0">一節一個任務。第1節查核 e度 的圖、標出對稱點；第2節在方格、點陣與斜的對稱軸上畫出另一半，再和他組互評。學生只寫組別與座號。</p>
+  <a class="btn" href="files/symmetry-worksheet.pdf" target="_blank" rel="noopener" data-toast="已開啟學習單 PDF">下載學習單 PDF</a>
+ </div></details>
+ <details><summary>完整教案</summary><div class="in">
+  <p style="margin-top:0">依《中小學數位與教學指引—數位學習教學方案》格式：設計理念、AI 素養、學習目標、兩節教學活動、四學與 AI 時間統計、評量規準、檢核表與鷹架表。</p>
+  <a class="btn" href="files/symmetry-lesson-plan.pdf" target="_blank" rel="noopener" data-toast="已開啟教案 PDF">下載教案 PDF</a>
+ </div></details>
+ <details><summary>粉專分享文</summary><div class="in" id="postSlot">
+  <p style="margin:0;color:var(--muted)">粉專分享文整理中，完成後放這裡，可一鍵複製。</p>
+ </div></details>
+ <details><summary>學習評量規準</summary><div class="in" style="overflow-x:auto">
+  <table>
+   <thead><tr><th>評量向度</th><th>優秀 A</th><th>良好 B</th><th>待加強 C</th></tr></thead>
+   <tbody>
+    <tr><td>辨識線對稱圖形與對稱軸</td><td>正確判斷並說明理由，能舉出反例（如平行四邊形）</td><td>能正確判斷多數圖形並畫出對稱軸</td><td>常以「切成兩半」判斷</td></tr>
+    <tr><td>找出對稱點</td><td>標出對稱點並說明「垂直對稱軸、到對稱軸等距」</td><td>能標出對稱點，說明不完整</td><td>對稱點位置偏移</td></tr>
+    <tr><td>繪製線對稱圖形</td><td>完成高難度或斜對稱軸題型，紙本作圖正確</td><td>完成中難度題型，紙本大致正確</td><td>僅能完成低難度，需協助</td></tr>
+    <tr><td>AI 協作與查核</td><td>主動追問並查核 AI 回答，說出系統誤差來源</td><td>能向 e度 提問並接受同儕查核</td><td>被動接受 AI 回答</td></tr>
+   </tbody>
+  </table>
+ </div></details>
+ <details><summary>教師教學省思</summary><div class="in">
+  <ul style="margin-top:0">
+   <li><span class="dot y"></span>e度 把「對稱的春聯」理解成對仗，第一關只對到 51%。這張圖成了全班討論「AI 說的對稱不一定是線對稱」的最好例子。</li>
+   <li><span class="dot y"></span>交通警告標誌的照片重疊 79%～85% 仍未通過，師生一起看文字、背景和拍攝角度怎麼影響系統判斷。</li>
+   <li><span class="dot g"></span>第三關常見錯誤是對稱軸找成斜線、對稱點偏一格、只連出部分線段，這些錯題直接印成紙本學習單訂正。</li>
+  </ul>
+ </div></details>
+</section>
+
+<section id="media">
+ <h2>成果影片與分享</h2>
+ <div class="slot">成果影片製作中，完成後嵌在這裡。</div>
+</section>
+
+</main>
+
+<footer>
+ 車城國小資訊老師徐吉德整理製作@2026
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box"><button class="x" id="mx" aria-label="關閉">×</button><div id="mbody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const LESSONS=[
+ {no:'00',stage:'課前',color:'var(--c6)',title:'課前預習',sub:'因材網影片自學',
+  four:[['學生自學','課前']],ai:{min:0,tool:'',light:'n',note:'課前不計入 80 分鐘'},
+  acts:['在因材網看 S-5-4-S01 線對稱教學影片','完成 3 題基本練習','記下一個「我覺得是／不是線對稱」的東西'],
+  evidence:'因材網影片觀看率與練習正確率',photos:[{src:'images/l0-video.jpg',cap:'因材網影片：圖形沿中心線對摺後完全重疊，稱為線對稱圖形'}]},
+ {no:'01',stage:'第1節',color:'var(--c1)',title:'AI 對稱圖查核',sub:'請 e度 生成，再自己摺一摺',
+  four:[['教師導學',5],['組內共學',10]],ai:{min:10,tool:'因材網 e度',light:'y'},
+  acts:['從預習數據引發問題：切成一樣的兩半，一定是線對稱嗎？','請 e度 生成生活中的對稱圖（春聯、交通標誌、正方形…）','組內用摺紙或尺量查核 e度 的圖和回答'],
+  evidence:'e度 對話紀錄（提問品質）',photos:[{src:'images/l1-edu.jpg',cap:'在因材網 PBL 任務「對稱密碼特務」和 e度 對話'},{src:'images/l1-edu-chunlian-chat.jpg',cap:'學生要「對稱的春聯」，e度 回答「對仗工整，內容對應」'},{src:'images/l1-edu-chunlian-img.jpg',cap:'e度 生成的「對稱春聯」：左右的字並不一樣'},{src:'images/l1-edu-square-chat.jpg',cap:'另一位學生請 e度 畫一個正方形'},{src:'images/l1-teach.jpg',cap:'老師帶著看 e度 的對話'}]},
+ {no:'02',stage:'第1節',color:'var(--c2)',title:'第一關 生活對稱檢驗',sub:'畫對稱軸，系統自動對摺',
+  four:[['學生自學','與第二關共 18']],ai:{min:0,tool:'',light:'n',note:'闖關系統是程式判斷，不計 AI'},
+  acts:['上傳查核過的圖片或照片，畫出對稱軸','系統自動對摺，算整體與輪廓的重疊程度（門檻 50%）','重疊不夠時，回頭想是圖不對稱還是軸畫歪了'],
+  evidence:'第一關重疊程度與 XP',photos:[{src:'images/l1-chunlian-51.jpg',cap:'e度 的春聯放進第一關：重疊程度 51%，未通過'},{src:'images/l1-chunlian-board.jpg',cap:'老師在大螢幕說明春聯為什麼不是線對稱'},{src:'images/l1-triangle-board.jpg',cap:'學生上台指出交通標誌的對稱軸'},{src:'images/l1-triangle-point.jpg',cap:'重疊 85% 還是沒過？一起看系統怎麼判斷'}]},
+ {no:'03',stage:'第1節',color:'var(--c3)',title:'第二關 對稱點偵探＋照片牆',sub:'兩點到對稱軸一樣遠',
+  four:[['學生自學','與第一關共 18'],['組間互學',7]],ai:{min:0,tool:'',light:'n',note:'闖關系統是程式判斷，不計 AI'},
+  acts:['沿用第一關照片，系統畫出 7 條垂直對稱軸的虛線','選一條線，在兩側各點一個點（共 2 組對稱點）','照片牆發表：重疊程度高或低的原因'],
+  evidence:'第二關 XP、照片牆發表',photos:[{src:'images/l1-wall.jpg',cap:'照片牆：學生上傳的生活對稱照片（姓名已裁掉）'}]},
+ {no:'04',stage:'第2節',color:'var(--c4)',title:'第三、四關 方格與點陣',sub:'先找點，再連線',
+  four:[['教師導學',5],['學生自學',18],['組內共學','同步']],ai:{min:0,tool:'',light:'n',note:'闖關系統是程式判斷，不計 AI'},
+  acts:['觀念統整：對稱點是畫線對稱圖形的關鍵','第三關方格、第四關點陣，自選低／中／高難度','點出所有對稱點，自己決定要連哪些點','同一關失敗 3 次，由組員示範數格子'],
+  evidence:'第三、四關 XP 與難度、錯題紀錄',photos:[{src:'images/l2-help.jpg',cap:'老師到位子旁協助找對稱點'},{src:'images/l2-errors.jpg',cap:'後台錯題紀錄：連線少一條、對稱點偏一格、軸找成斜線（帳號已模糊）'},{src:'images/l2-overview-board.jpg',cap:'老師在大螢幕看全班進度（名單已模糊）'}]},
+ {no:'05',stage:'第2節',color:'var(--c5)',title:'紙本錯題學習單',sub:'親手畫另一半，互評訂正',
+  four:[['組間互學',12],['教師導學',5]],ai:{min:0,tool:'',light:'r',note:'紅燈：紙本作圖不請 AI 代答'},
+  acts:['老師從後台把每個人的錯題印成學習單','學生獨立手繪另一半','和他組交換互評、訂正','頒發「最佳特務小組」'],
+  evidence:'紙本錯題學習單（手繪、互評、訂正）',photos:[{src:'images/l2-worksheet-gen.jpg',cap:'學習單產生器：用錯題或隨機題目產生半個圖形'}]}
+];
+const track=document.getElementById('track');
+function aiTag(l){if(l.ai.min)return `<span class="tag ai"><span class="dot ${l.ai.light}"></span>使用AI：${l.ai.tool} ${l.ai.min}分</span>`;return `<span class="tag ai"><span class="dot ${l.ai.light}"></span>${l.ai.note||'本節不用 AI'}</span>`}
+function fmin(f){return typeof f[1]==='number'?f[1]+'分':f[1]}
+LESSONS.forEach((l,i)=>{
+ const el=document.createElement('article');el.className='lesson';
+ el.innerHTML=`<div class="hd" style="background:${l.color}"><span class="no">${l.no}</span><h3>${l.title}</h3><p><span class="stage">${l.stage}</span> ${l.sub}</p></div>
+ <div class="bd"><div class="tags">${l.four.map(f=>`<span class="tag">${f[0]} ${fmin(f)}</span>`).join('')}</div><div class="tags">${aiTag(l)}</div>
+ <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul>
+ <div style="font-size:.85rem;color:var(--muted)">學習證據：${l.evidence}</div>
+ <div class="photo" data-i="${i}" role="button" tabindex="0">${l.photos.length?`<img src="${l.photos[0].src}" alt="${l.photos[0].cap}" loading="lazy">`:'課堂照片待補<br><small>點這裡看詳細</small>'}</div>${l.photos.length>1?`<div style="font-size:.8rem;color:var(--muted);text-align:right">共 ${l.photos.length} 張，點照片看全部</div>`:''}</div>`;
+ track.appendChild(el);
+});
+const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
+function openModal(i){const l=LESSONS[i];
+ mbody.innerHTML=`<h3 style="margin-top:0;color:var(--deep)">${l.stage}｜${l.title}</h3>${l.photos.map(p=>`<figure style="margin:0 0 12px"><img src="${p.src}" alt="${p.cap}" style="width:100%;border-radius:10px" loading="lazy"><figcaption style="font-size:.85rem;color:var(--muted)">${p.cap}</figcaption></figure>`).join('')}
+ <p><b>四學：</b>${l.four.map(f=>f[0]+' '+fmin(f)).join('、')}</p><p><b>AI：</b>${l.ai.min?l.ai.tool+' '+l.ai.min+' 分':(l.ai.note||'不用 AI')}</p>
+ <ul>${l.acts.map(a=>`<li>${a}</li>`).join('')}</ul><p><b>學習證據：</b>${l.evidence}</p>`;
+ modal.classList.add('open');document.getElementById('mx').focus()}
+track.addEventListener('click',e=>{const p=e.target.closest('.photo');if(p)openModal(+p.dataset.i)});
+track.addEventListener('keydown',e=>{const p=e.target.closest('.photo');if(p&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openModal(+p.dataset.i)}});
+document.getElementById('mx').onclick=()=>modal.classList.remove('open');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+menu.querySelectorAll('a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+const toast=document.getElementById('toast');let tt;
+function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),1800)}
+document.addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>showToast('已複製，可以貼到粉專')).catch(()=>showToast('請長按文字手動複製'))});
+document.querySelectorAll('[data-toast]').forEach(a=>a.addEventListener('click',()=>showToast(a.dataset.toast)));
+const hv=new Image();hv.onload=()=>{const v=document.getElementById('heroVisual');v.innerHTML='';v.appendChild(hv);hv.alt='對稱密碼特務課程主視覺'};hv.src='images/hero.jpg';
+</script>
+</body>
+</html>
